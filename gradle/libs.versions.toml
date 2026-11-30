@@ -1,10 +1,10 @@
 [versions]
-agp = "9.5.0"
+agp = "9.5.3"
 kotlin = "2.4.21"
 room = "2.8.5"
-nav3 = "1.2.0"
+nav3 = "1.2.2"
 coil = "3.6.3"
-toolkit = "3.11.1-dev"
+toolkit = "3.12.4-dev"
 glance = "1.2.0"
 media3 = "1.11.0"
 
@@ -19,7 +19,7 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 
 # ─── Code Generation & Services ───
 ksp = { id = "com.google.devtools.ksp", version = "2.3.6" }
-google-services = { id = "com.google.gms.google-services", version = "4.5.0" }
+google-services = { id = "com.google.gms.google-services", version = "4.6.0" }
 crashanlytics = { id = "com.google.firebase.crashlytics", version = "3.0.8" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 
@@ -47,25 +47,25 @@ firebase-crashlytics-ktx = { module = "com.google.firebase:firebase-crashlytics-
 
 # ─── Ads & Monetization ───
 # Unity Ads SDKs for mediation and ad quality
-unity_ads_mediation = { module = "com.unity3d.ads-mediation:mediation-sdk", version = "9.7.0" }
-unity_ads_adquality = { module = "com.unity3d.ads-mediation:adquality-sdk", version = "9.11.0" }
+unity_ads_mediation = { module = "com.unity3d.ads-mediation:mediation-sdk", version = "9.8.0" }
+unity_ads_adquality = { module = "com.unity3d.ads-mediation:adquality-sdk", version = "9.12.1" }
 
 # ─── Jetpack Compose ───
 # Compose UI, tooling, and icons
-androidx-compose-bom = { module = "androidx.compose:compose-bom", version = "2026.09.00" }
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version = "2026.11.01" }
 androidx-compose-ui = { module = "androidx.compose.ui:ui" }
 androidx-compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics" }
 androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
 androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
-androidx-google-fonts = { module = "androidx.compose.ui:ui-text-google-fonts", version = "1.12.1" }
+androidx-google-fonts = { module = "androidx.compose.ui:ui-text-google-fonts", version = "1.13.0" }
 telephoto-zoomable = { module = "me.saket.telephoto:zoomable", version = "0.19.0" }
 
 # ─── Navigation ───
 # Navigation 3 runtime and UI
 nav3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "nav3" }
 nav3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "nav3" }
-nav3_viewmodel = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version = "2.11.0" }
+nav3_viewmodel = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version = "2.11.1" }
 
 # ─── Persistence ───
 # Room database runtime, compiler, and KTX
@@ -101,12 +101,12 @@ glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = 
 glance-material3 = { module = "androidx.glance:glance-material3", version.ref = "glance" }
 
 # Paging
-androidx-paging-runtime = { module = "androidx.paging:paging-runtime", version = "3.5.1" }
-androidx-paging-compose = { module = "androidx.paging:paging-compose", version = "3.5.1" }
+androidx-paging-runtime = { module = "androidx.paging:paging-runtime", version = "3.5.3" }
+androidx-paging-compose = { module = "androidx.paging:paging-compose", version = "3.5.3" }
 
 
-kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version = "1.12.0" }
-kotlinx-serialization-protobuf = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-protobuf", version = "1.12.0" }
+kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version = "1.13.0" }
+kotlinx-serialization-protobuf = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-protobuf", version = "1.13.0" }
 
 
 [bundles]
