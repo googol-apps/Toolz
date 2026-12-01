@@ -114,7 +114,7 @@ kotlin {
 // ============================================================================
 android {
     namespace = "com.zs.domain"
-    compileSdk { version = release(37) }
+    compileSdk { version = release(37){  minorApiLevel = 2} }
     buildFeatures { buildConfig = true }
 
     // Apply our pre-defined configurations

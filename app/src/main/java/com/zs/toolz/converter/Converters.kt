@@ -2,6 +2,7 @@ package com.zs.toolz.converter
 
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
@@ -16,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import com.zs.compose.foundation.textResource
@@ -60,7 +62,7 @@ private fun Converter(
             progress
         ),
         shape = AppTheme.shapes.medium,
-        border = ButtonDefaults.outlinedBorder,
+        border = BorderStroke(Dp.Hairline, AppTheme.colors.accent),
         content = {
             Column(
                 verticalArrangement = Arrangement.spacedBy(Res.space.small),

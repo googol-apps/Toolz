@@ -1,19 +1,25 @@
 package com.zs.toolz.converter
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.style.styleable
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.zs.compose.foundation.Slot
 import com.zs.compose.foundation.decorator.decorator
+import com.zs.compose.foundation.style.styleable
 import com.zs.compose.foundation.textResource
 import com.zs.compose.theme.AppTheme
 import com.zs.compose.theme.Button
+import com.zs.compose.theme.ContentAlpha
 import com.zs.compose.theme.Icon
 import com.zs.compose.theme.text.Label
 import com.zs.toolz.common.Res
@@ -32,16 +38,15 @@ private fun NumButton(
             Label(label, style = AppTheme.typography.headline1)
         },
         modifier = modifier
-            .decorator(
-                backgroundColor = AppTheme.colors.background(if (AppTheme.colors.isLight) 6.dp else 1.dp),
-                noiseAlpha = 0.3f,
+            .styleable(
+                backgroundColor = Color.White.copy(if (AppTheme.colors.isLight) 0.3f else 0.03f),
+                noiseAlpha = 0.1f,
             )
             .clickable(onClick = onClick)
             .then(SquareModifier)
     )
 }
 
-@OptIn(ExperimentalGridApi::class)
 @Composable
 fun NumPad(
     onKeyPress: (key: Key) -> Unit,

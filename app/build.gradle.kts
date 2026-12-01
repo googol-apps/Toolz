@@ -67,7 +67,7 @@ composeCompiler {
 // 🎨 Define different versions of the app (e.g., free vs pro).
 private val flavors: NamedDomainObjectContainer<ApplicationProductFlavor>.() -> Unit  = {
     // STANDARD (Default monetized edition: ads + telemetry + in-app purchases enabled)
-    create("standard") { dimension = "edition"; applicationId = "com.prime.toolz2" }
+    create("standard") { dimension = "edition"; applicationId = "com.prime.toolz2"; isDefault = true }
 
     // COMMUNITY (Open-source edition: minimal free build, no ads, no telemetry, no purchases)
     create("community") {
@@ -96,7 +96,7 @@ private val flavors: NamedDomainObjectContainer<ApplicationProductFlavor>.() -> 
 android {
     // 🆔 Application Identity and SDK targets.
     namespace = "com.zs.toolz"
-    compileSdk { version = release(37) }
+    compileSdk { version = release(37){  minorApiLevel = 2} }
     defaultConfig(action = config)
     buildFeatures { compose = true }
 

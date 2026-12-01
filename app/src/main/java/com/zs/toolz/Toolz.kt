@@ -18,10 +18,12 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.zs.compose.foundation.textResource
 import com.zs.compose.theme.AppTheme
+import com.zs.compose.theme.ContentAlpha
 import com.zs.compose.theme.Icon
 import com.zs.compose.theme.LocalWindowSize
 import com.zs.compose.theme.MotionScheme
 import com.zs.compose.theme.WindowSize.Category
+import com.zs.compose.theme.adaptive.FabPosition
 import com.zs.compose.theme.adaptive.NavigationSuiteScaffold
 import com.zs.compose.theme.appbar.BottomNavigationItem
 import com.zs.compose.theme.appbar.NavigationItemDefaults
@@ -107,10 +109,11 @@ fun Toolz(
             content = {
                 val colors = NavigationItemDefaults.colors(
                     selectedIndicatorColor = AppTheme.colors.accent,
-                    selectedTextColor = AppTheme.colors.accent,
+
+                    selectedTextColor = AppTheme.colors.onBackground,
                     selectedIconColor = AppTheme.colors.onAccent,
-                    unselectedTextColor = AppTheme.colors.accent,
-                    unselectedIconColor = AppTheme.colors.accent,
+                    unselectedTextColor = AppTheme.colors.onBackground,
+                    unselectedIconColor = AppTheme.colors.onBackground,
                 )
                 // Unit Converter
                 BottomNavigationItem(
@@ -139,20 +142,6 @@ fun Toolz(
                         )
                     },
                 )
-
-                // Settings
-                BottomNavigationItem(
-                    selected = entry is RouteSettings,
-                    onClick = { navController.navigate(RouteSettings) },
-                    label = { Label(textResource(Res.string.settings)) },
-                    colors = colors,
-                    icon = {
-                        Icon(
-                            vectorResource(Res.drawable.ic_settings_outline),
-                            contentDescription = null
-                        )
-                    },
-                )
             }
         )
     }
@@ -160,12 +149,13 @@ fun Toolz(
     // Main Content Scaffold
     val content: @Composable () -> Unit = {
         NavigationSuiteScaffold(
-            vertical = portrait,
+            vertical = true,
             containerColor = AppTheme.colors.background,
             progress = activity.inAppUpdateProgress,
             snackbarHostState = controller,
             hideNavigationBar = !isNavBarRequired,
             navBar = navBar,
+            fabPosition = FabPosition.End,
             content = {
                 NavDisplay(
                     backStack = navController.backstack,

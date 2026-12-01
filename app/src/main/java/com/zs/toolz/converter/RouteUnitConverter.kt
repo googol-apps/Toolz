@@ -1,5 +1,7 @@
 package com.zs.toolz.converter
 
+import android.R
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -29,15 +31,24 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.MeshGradientPainter
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
 import com.zs.compose.foundation.Background
+import com.zs.compose.foundation.background
+import com.zs.compose.foundation.decorator.decorator
+import com.zs.compose.foundation.style.styleable
 import com.zs.compose.foundation.textResource
 import com.zs.compose.theme.AppTheme
+import com.zs.compose.theme.ContentAlpha
 import com.zs.compose.theme.Icon
 import com.zs.compose.theme.LocalWindowSize
 import com.zs.compose.theme.TonalIconButton
@@ -51,6 +62,8 @@ import com.zs.compose.theme.text.Label
 import com.zs.domain.math.NumUtil
 import com.zs.domain.math.UnifiedReal
 import com.zs.toolz.common.Res
+import com.zs.toolz.common.compose.dynamicBackground
+import com.zs.toolz.common.compose.shine
 import com.zs.toolz.common.vectorResource
 import kotlinx.serialization.Serializable
 import androidx.compose.foundation.layout.WindowInsetsSides.Companion as WIS
@@ -91,6 +104,7 @@ object RouteUnitConverter : NavKey {
         val (width, height) = LocalWindowSize.current
         val strategy = if (width < height) PortraitStrategy else LandscapeStrategy
         val portrait = strategy == PortraitStrategy
+        val colors = AppTheme.colors
         TwoPane(
             spacing = 0.dp,
             strategy = strategy,
@@ -111,7 +125,11 @@ object RouteUnitConverter : NavKey {
                         NumPad(
                             onKeyPress = viewState::onKeyPress,
                             modifier = Modifier
-                                .clip(AppTheme.shapes.xLarge)
+                                .styleable(
+                                    shape = AppTheme.shapes.xLarge,
+                                    backgroundColor = Color.Transparent,
+                                    border = colors.shine
+                                )
                         )
                     }
                 )
@@ -150,17 +168,7 @@ object RouteUnitConverter : NavKey {
                         }
                         Spacer(Modifier.width(Res.space.medium))
                     },
-                    background = Background(
-                        Modifier.background(
-                            Brush.verticalGradient(
-                                listOf(
-                                    AppTheme.colors.background(20.dp),
-                                    AppTheme.colors.background(10.dp),
-                                    AppTheme.colors.background(0.dp)
-                                )
-                            )
-                        )
-                    )
+                    background = Background(Color.Transparent)
                 )
             },
             primary = {
@@ -221,7 +229,11 @@ object RouteUnitConverter : NavKey {
                         )
                     }
                 )
-            }
+            },
+            containerColor = Color.Transparent,
+            modifier = Modifier.background(
+                remember(colors){colors.dynamicBackground}
+            )
         )
     }
 }
